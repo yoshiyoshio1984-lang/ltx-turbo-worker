@@ -38,3 +38,5 @@ and instruction following).
 - If prompts are refused/diluted, the encoder pairing is the suspect:
   the fallback is adding the GGUF loader node pack and Tiersay's own
   gemma biproj GGUF + projections files (larger change).
+
+- Build retry 2026-12-05: first build hit the 30-min limit during model download; retrying the same bake.
