@@ -1,7 +1,7 @@
 #!/bin/bash
 # Downloads the model files for the LTX-2.3 Uncensored Turbo v1.4 workflow.
 # Idempotent: files that already exist are skipped.
-# Total ~41.9GB, baked into the image by the Dockerfile.
+# Total ~33.9GB, baked into the image by the Dockerfile.
 set -e
 
 M=/comfyui/models
@@ -17,11 +17,13 @@ dl() {
   fi
 }
 
-# Tiersay LTX-2.3 Uncensored Turbo v1.4, FP8 mixed (full checkpoint:
+# Tiersay LTX-2.3 Uncensored Turbo v1.5, FP8 scaled (full checkpoint:
 # transformer with Eros10 + DMD distilled + IC-LoRA Detailer baked in,
-# plus video/audio VAEs), ~29.2GB
-dl "https://huggingface.co/Tiersay/LTX-2.3-uncensored-v1.4-FP8/resolve/main/split/diffusion_models/ltxv23_uncensored_v1.4_fp8mixed.safetensors" \
-   "$M/checkpoints/ltxv23_uncensored_v1.4_fp8mixed.safetensors"
+# plus video/audio VAEs), ~21.1GB. (v1.4 fp8mixed was 29.2GB and its
+# bake twice hit RunPod's 30-min build limit during the download;
+# v1.5's smaller file brings the bake to ~33.9GB total.)
+dl "https://huggingface.co/Tiersay/LTX-2.3-uncensored-v1.4-FP8/resolve/main/split/diffusion_models/v1.5/ltxv23_uncensored_v1.5-fp8_scaled.safetensors" \
+   "$M/checkpoints/ltxv23_uncensored_v1.5-fp8_scaled.safetensors"
 
 # Abliterated Gemma 3 12B text encoder for LTX-2.3 with LTX projections
 # (biproj, FP8 mixed) -- the encoder pairing of the 10Eros lineage this

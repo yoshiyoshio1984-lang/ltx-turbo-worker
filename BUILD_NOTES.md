@@ -40,3 +40,5 @@ and instruction following).
   gemma biproj GGUF + projections files (larger change).
 
 - Build retry 2026-12-05: first build hit the 30-min limit during model download; retrying the same bake.
+
+- Switched to Turbo v1.5 fp8_scaled checkpoint (21.1GB) 2026-12-05: v1.4 fp8mixed (29.2GB) bake failed the 30-min build limit twice during model download. Bake is now ~33.9GB total.

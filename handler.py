@@ -1,5 +1,5 @@
 """
-RunPod serverless worker: LTX-2.3 Uncensored Turbo v1.4 (Tiersay /
+RunPod serverless worker: LTX-2.3 Uncensored Turbo v1.5 (Tiersay /
 ChrisColeTech) via ComfyUI. TEST worker for comparison against the
 10Eros and PinkCherry workers.
 
@@ -18,7 +18,7 @@ Same JSON contract as the app's LTX worker:
   Output:
     {"video_base64": str, "width": int, "height": int, "fps": 24,
      "num_frames": int, "seed": int,
-     "model": "Tiersay/LTX-2.3-uncensored-turbo-v1.4",
+     "model": "Tiersay/LTX-2.3-uncensored-turbo-v1.5",
      "has_audio": true, "mode": "ltx-i2v" | "ltx-t2v"}
 
 Recipe (author's v1.4 example workflows / README, core ComfyUI nodes only):
@@ -56,9 +56,9 @@ COMFYUI_URL = "http://127.0.0.1:8188"
 INPUT_DIR = os.path.join(COMFYUI_DIR, "input")
 OUTPUT_DIR = os.path.join(COMFYUI_DIR, "output")
 
-CKPT_NAME = "ltxv23_uncensored_v1.4_fp8mixed.safetensors"
+CKPT_NAME = "ltxv23_uncensored_v1.5-fp8_scaled.safetensors"
 GEMMA_NAME = "gemma-3-12b-it-ablit-norms-biproj-fp8mixed.safetensors"
-MODEL_LABEL = "Tiersay/LTX-2.3-uncensored-turbo-v1.4"
+MODEL_LABEL = "Tiersay/LTX-2.3-uncensored-turbo-v1.5"
 
 DEFAULT_STEPS = 8
 DEFAULT_CFG = 3.5
